@@ -1,0 +1,165 @@
+@import "tailwindcss";
+
+@theme {
+  /* ── Brand Colors ── */
+  --color-ink-black: #0a0a0b;
+  --color-charcoal: #16161a;
+  --color-charcoal-light: #252529;
+  --color-magenta: #ec008c;
+  --color-magenta-deep: #b80070;
+  --color-blush: #ff6fb5;
+  --color-rose-tint: #ffe3f1;
+  --color-pure-white: #ffffff;
+  --color-off-white: #f6f4f5;
+  --color-mist: #b8b8c0;
+  --color-mint-signal: #3be0a0;
+  --color-gold-trust: #e8c56a;
+
+  /* ── Typography ── */
+  --font-display: var(--font-anton);
+  --font-ui: var(--font-space-grotesk);
+  --font-body: var(--font-inter);
+  --font-accent: var(--font-caveat);
+
+  /* ── Spacing ── */
+  --spacing-section: 8rem;
+  --spacing-section-sm: 4rem;
+
+  /* ── Radius ── */
+  --radius-card: 1.5rem;
+  --radius-bubble: 1.5rem 1.5rem 1.5rem 0.25rem;
+  --radius-pill: 9999px;
+
+  /* ── Shadows / Glows ── */
+  --shadow-glow-magenta: 0 0 40px 8px rgba(236, 0, 140, 0.24);
+  --shadow-glow-magenta-lg: 0 0 80px 16px rgba(236, 0, 140, 0.32);
+}
+
+/* ── Global base ── */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  background-color: var(--color-ink-black);
+  color: var(--color-pure-white);
+  font-family: var(--font-body);
+  line-height: 1.6;
+  overflow-x: hidden;
+}
+
+/* ── Selection ── */
+::selection {
+  background-color: rgba(236, 0, 140, 0.3);
+  color: #ffffff;
+}
+
+/* ── Focus ring ── */
+:focus-visible {
+  outline: 2px solid var(--color-magenta);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+/* ── Scrollbar ── */
+::-webkit-scrollbar {
+  width: 6px;
+}
+::-webkit-scrollbar-track {
+  background: var(--color-ink-black);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--color-magenta);
+  border-radius: 3px;
+}
+
+/* ── Halftone pattern utility ── */
+.halftone {
+  background-image: radial-gradient(
+    circle,
+    rgba(236, 0, 140, 0.14) 1.5px,
+    transparent 1.5px
+  );
+  background-size: 24px 24px;
+}
+.halftone-white {
+  background-image: radial-gradient(
+    circle,
+    rgba(255, 255, 255, 0.06) 1.5px,
+    transparent 1.5px
+  );
+  background-size: 24px 24px;
+}
+
+/* ── Glow utilities ── */
+.glow-magenta {
+  box-shadow: var(--shadow-glow-magenta);
+}
+.glow-magenta-lg {
+  box-shadow: var(--shadow-glow-magenta-lg);
+}
+
+/* ── Speech bubble motif ── */
+.speech-bubble {
+  border-radius: 1.5rem 1.5rem 1.5rem 0.25rem;
+}
+
+/* ── Gradient text ── */
+.gradient-text {
+  background: linear-gradient(135deg, var(--color-magenta), var(--color-blush));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* ── Magenta gradient bg ── */
+.gradient-magenta {
+  background: linear-gradient(
+    135deg,
+    var(--color-magenta) 0%,
+    var(--color-blush) 100%
+  );
+}
+
+/* ── Section transitions ── */
+.diagonal-break {
+  clip-path: polygon(0 0, 100% 0, 100% 92%, 0 100%);
+}
+.diagonal-break-reverse {
+  clip-path: polygon(0 8%, 100% 0, 100% 100%, 0 100%);
+}
+
+/* ── Reading bar ── */
+.reading-bar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  height: 3px;
+  background: linear-gradient(
+    90deg,
+    var(--color-magenta),
+    var(--color-blush)
+  );
+  z-index: 100;
+  transform-origin: left;
+}
+
+/* ── Reduce motion ── */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
